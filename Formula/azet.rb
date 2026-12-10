@@ -11,12 +11,12 @@ class Azet < Formula
   # azet-agent: the agent runtime
   resource "agent" do
     on_arm do
-      url "https://github.com/azet-llc/azet/releases/download/agent-0.8.4/azet-agent-darwin-arm64.tar.gz"
-      sha256 "6965e613d49f38493bf1642e8a23aaf7e6bc8fa98f15c81665e9f65afd86226a"
+      url "https://github.com/azet-llc/azet/releases/download/agent-0.8.5/azet-agent-darwin-arm64.tar.gz"
+      sha256 "85bb5a4b7a1904fce614cf386ea087f525ddd9daab5e458b42af74017391dc17"
     end
     on_intel do
-      url "https://github.com/azet-llc/azet/releases/download/agent-0.8.4/azet-agent-darwin-x64.tar.gz"
-      sha256 "9d39230f18094cdec6355a5663ec63e8d03b606041f6d9cf7597ff4366987cd0"
+      url "https://github.com/azet-llc/azet/releases/download/agent-0.8.5/azet-agent-darwin-x64.tar.gz"
+      sha256 "74691714bb00ea6b3c3ed085e97b1c3478d5310fd785d58ac53a802f1b9e02d9"
     end
   end
 
