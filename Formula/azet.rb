@@ -21,8 +21,8 @@ class Azet < Formula
   end
 
   def install
-    libexec.install "azet", "azet.js", "SYSTEM.md", "sandbox.sb", "app", "extensions", "acp"
     prefix.install "LICENSE", "LICENSE-pi", "THIRD_PARTY_NOTICES.md"
+    libexec.install Dir["*", ".system"] # the whole package: a list of names here broke every install from 0.9.19 to 0.9.22
     resource("agent").stage { (libexec/"azet-agent").install Dir["*"] }
     bin.write_exec_script libexec/"azet"
   end
@@ -42,7 +42,8 @@ class Azet < Formula
     assert_path_exists libexec/"app/server.js"
     assert_match "azet", shell_output("#{bin}/azet --help-all")
     assert_path_exists libexec/"sandbox.sb"
-    assert_path_exists libexec/"extensions/subagent/index.js"
+    assert_path_exists libexec/"ext/subagent/index.js"
+    assert_path_exists libexec/".system"
     assert_path_exists libexec/"acp/azet-acp.js"
     assert_match "AZET LLC", (prefix/"LICENSE").read
     assert_match "Mario Zechner", (prefix/"LICENSE-pi").read
