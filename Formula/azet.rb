@@ -1,8 +1,8 @@
 class Azet < Formula
   desc "AI coding agent for macOS, by AZET LLC"
   homepage "https://azet.io/products/azet-agent"
-  url "https://github.com/azet-llc/azet/releases/download/v0.9.29/azet-0.9.29-darwin.tar.gz"
-  sha256 "9542c82166bd97a00696f0c0acd208f68a060c1207c7ca9b9a9e8b8ca657e723"
+  url "https://github.com/azet-llc/azet/releases/download/v0.9.30/azet-0.9.30-darwin.tar.gz"
+  sha256 "97883d71c2ab7b327a16000042f5db69cf93f59cd80aa0dd4f91e9186057e64a"
   license :cannot_represent # proprietary (AZET LLC); third-party parts keep their licenses, see THIRD_PARTY_NOTICES.md
 
   # shortcut: macOS only; Linux comes with the Linux build
@@ -11,12 +11,12 @@ class Azet < Formula
   # azet-agent: the agent runtime
   resource "agent" do
     on_arm do
-      url "https://github.com/azet-llc/azet/releases/download/agent-0.9.0/azet-agent-darwin-arm64.tar.gz"
-      sha256 "549816ffbba37cc9ccd41b3f8079ece878e3e27d798c52ac8367f83ea508a954"
+      url "https://github.com/azet-llc/azet/releases/download/agent-0.9.1/azet-agent-darwin-arm64.tar.gz"
+      sha256 "9f165a1516c0e7c86b2a5b67aec32391874e6e779708af5a12250e0cd6287c22"
     end
     on_intel do
-      url "https://github.com/azet-llc/azet/releases/download/agent-0.9.0/azet-agent-darwin-x64.tar.gz"
-      sha256 "aa71ff4d3200a65369747107facf36ce30a5d5e0ff91d785acdf7ff4b25f154d"
+      url "https://github.com/azet-llc/azet/releases/download/agent-0.9.1/azet-agent-darwin-x64.tar.gz"
+      sha256 "ede890fdfa8f989c4d07b0ef14ef66d054685fa4ec6c5a6d7ba614ce8add80cf"
     end
   end
 
@@ -36,7 +36,7 @@ class Azet < Formula
   end
 
   test do
-    assert_match "azet 0.9.29", shell_output("#{bin}/azet --version")
+    assert_match "azet 0.9.30", shell_output("#{bin}/azet --version")
     assert_match "on your phone", shell_output("#{bin}/azet app --help")
     assert_path_exists libexec/"app/index.html"
     assert_path_exists libexec/"app/server.js"
