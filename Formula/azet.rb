@@ -1,8 +1,8 @@
 class Azet < Formula
   desc "AI coding agent for macOS, by AZET LLC"
   homepage "https://azet.io/products/azet-agent"
-  url "https://github.com/azet-llc/azet/releases/download/v0.9.33/azet-0.9.33-darwin.tar.gz"
-  sha256 "49433da1d23507375fc8ca6348c07cb17cd5444f206cd008e96d95e59f5c4607"
+  url "https://github.com/azet-llc/azet/releases/download/v0.9.34/azet-0.9.34-darwin.tar.gz"
+  sha256 "e8efa7d70eb98b6f178cb716eca85a73425280d09a85d598c5a7516e00b20d8e"
   license :cannot_represent # proprietary (AZET LLC); third-party parts keep their licenses, see THIRD_PARTY_NOTICES.md
 
   # shortcut: macOS only; Linux comes with the Linux build
@@ -36,7 +36,7 @@ class Azet < Formula
   end
 
   test do
-    assert_match "azet 0.9.33", shell_output("#{bin}/azet --version")
+    assert_match "azet 0.9.34", shell_output("#{bin}/azet --version")
     assert_match "on your phone", shell_output("#{bin}/azet app --help")
     assert_path_exists libexec/"app/index.html"
     assert_path_exists libexec/"app/server.js"
