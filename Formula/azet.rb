@@ -1,51 +1,47 @@
+# made by install/homebrew.mjs of the harness: change it there
 class Azet < Formula
-  desc "AI coding agent for macOS, by AZET LLC"
-  homepage "https://azet.io/products/azet-agent"
-  url "https://github.com/azet-llc/azet/releases/download/v0.9.35/azet-0.9.35-darwin.tar.gz"
-  sha256 "6a6ec638bcddee228c842a0e807b5b36a6c56d80f1fee5029db57f392ebb365b"
-  license :cannot_represent # proprietary (AZET LLC); third-party parts keep their licenses, see THIRD_PARTY_NOTICES.md
+  desc "AI that gets work done on this computer, by AZET LLC"
+  homepage "https://azet.io/products/azet"
+  version "2.0.0"
+  license :cannot_represent # proprietary (AZET LLC); the work of others inside keeps its licences, see NOTICES.txt
 
-  # shortcut: macOS only; Linux comes with the Linux build
-  depends_on :macos
-
-  # azet-agent: the agent runtime
-  resource "agent" do
+  on_macos do
     on_arm do
-      url "https://github.com/azet-llc/azet/releases/download/agent-0.9.2/azet-agent-darwin-arm64.tar.gz"
-      sha256 "4afd515885fa7526e181f5dff568bf9cc45dd1cbd8da1b9275d658a9c1c31128"
+      url "https://github.com/azet-llc/azet/releases/download/v2.0.0/azet-2.0.0-darwin-arm64.tar.gz"
+      sha256 "295d4476e584a14eaae5b25cfe60805f82f53ad5857c2ac8ca88931be9c1ab5f"
     end
     on_intel do
-      url "https://github.com/azet-llc/azet/releases/download/agent-0.9.2/azet-agent-darwin-x64.tar.gz"
-      sha256 "b99b7f949fad75121315131a0c17c2bbc375e1c85df971e8d7f7494d4677af11"
+      url "https://github.com/azet-llc/azet/releases/download/v2.0.0/azet-2.0.0-darwin-x64.tar.gz"
+      sha256 "cae227e91e1774885cd07770c5a484289df32e7c9d760ad3c554198cba032faf"
+    end
+  end
+  on_linux do
+    on_arm do
+      url "https://github.com/azet-llc/azet/releases/download/v2.0.0/azet-2.0.0-linux-arm64.tar.gz"
+      sha256 "a9bc5cc2757bf9701a5dc9166635f4a568fba7915668628088d3dcebc815bf12"
+    end
+    on_intel do
+      url "https://github.com/azet-llc/azet/releases/download/v2.0.0/azet-2.0.0-linux-x64.tar.gz"
+      sha256 "50cd53c5eda4737ec9770a3e541953f456745832fe4aade696e0197d68704d7c"
     end
   end
 
   def install
-    prefix.install "LICENSE", "LICENSE-pi", "THIRD_PARTY_NOTICES.md"
-    libexec.install Dir["*", ".system"] # the whole package: a list of names here broke every install from 0.9.19 to 0.9.22
-    resource("agent").stage { (libexec/"azet-agent").install Dir["*"] }
-    bin.write_exec_script libexec/"azet"
+    prefix.install "LICENSE.txt", "NOTICES.txt"
+    libexec.install Dir["*"]
+    bin.install_symlink libexec/"azet"
   end
 
   def caveats
     <<~EOS
-      The Mac app (no Terminal needed): https://azet.io/products/azet-agent
-      The browser tool uses AZET Desktop when it is installed; otherwise:  brew install agent-browser && agent-browser install
-      Terminals in azet app need python3:  xcode-select --install
+      Start it in the folder with your files:  azet
+      In a window, with its own browser and on your phone too:  https://azet.io/download
     EOS
   end
 
   test do
-    assert_match "azet 0.9.35", shell_output("#{bin}/azet --version")
-    assert_match "on your phone", shell_output("#{bin}/azet app --help")
-    assert_path_exists libexec/"app/index.html"
-    assert_path_exists libexec/"app/server.js"
-    assert_match "azet", shell_output("#{bin}/azet --help-all")
-    assert_path_exists libexec/"sandbox.sb"
-    assert_path_exists libexec/"ext/subagent/index.js"
-    assert_path_exists libexec/".system"
-    assert_path_exists libexec/"acp/azet-acp.js"
-    assert_match "AZET LLC", (prefix/"LICENSE").read
-    assert_match "Mario Zechner", (prefix/"LICENSE-pi").read
+    assert_match "azet #{version}", shell_output("#{bin}/azet --version")
+    assert_path_exists libexec/"bin/azet-agent"
+    assert_match "AZET LLC", (prefix/"LICENSE.txt").read
   end
 end
