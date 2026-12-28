@@ -2,27 +2,27 @@
 class Azet < Formula
   desc "AI that gets work done on this computer, by AZET LLC"
   homepage "https://azet.io/products/azet"
-  version "2.1.1"
+  version "2.1.2"
   license :cannot_represent # proprietary (AZET LLC); the work of others inside keeps its licences, see NOTICES.txt
 
   on_macos do
     on_arm do
-      url "https://github.com/azet-llc/azet/releases/download/v2.1.1/azet-2.1.1-darwin-arm64.tar.gz"
-      sha256 "b24283d7009e3390eb6d34fad96ca43c783747a9f789690810b4a3832ba7d9b2"
+      url "https://github.com/azet-llc/azet/releases/download/v2.1.2/azet-2.1.2-darwin-arm64.tar.gz"
+      sha256 "17dd61ae62b2ab9792965ad70c3fc7e6d12c52638f6447590a9a2d78c8138dc8"
     end
     on_intel do
-      url "https://github.com/azet-llc/azet/releases/download/v2.1.1/azet-2.1.1-darwin-x64.tar.gz"
-      sha256 "1f62883cf147a277c721032ebf565b28b0d9eb8873d7ab43d757c390d796f86b"
+      url "https://github.com/azet-llc/azet/releases/download/v2.1.2/azet-2.1.2-darwin-x64.tar.gz"
+      sha256 "1c2ce777d21e1a8a80d3635b0f6b69a8d01a27a4462b39da3d91ef59368f0a74"
     end
   end
   on_linux do
     on_arm do
-      url "https://github.com/azet-llc/azet/releases/download/v2.1.1/azet-2.1.1-linux-arm64.tar.gz"
-      sha256 "76d47bb093f0fd837d00961a91bc3f78459f23ea21fb83c57cc685344f37824a"
+      url "https://github.com/azet-llc/azet/releases/download/v2.1.2/azet-2.1.2-linux-arm64.tar.gz"
+      sha256 "dbf3443fa42061dda387f7d63f02892f0f5dc1d7035d5c9400be4a9f0fe4a389"
     end
     on_intel do
-      url "https://github.com/azet-llc/azet/releases/download/v2.1.1/azet-2.1.1-linux-x64.tar.gz"
-      sha256 "5dc4c4f49b998419dc6a54d856d0925657579f56fb5c2b4607a90a2b62b3eac8"
+      url "https://github.com/azet-llc/azet/releases/download/v2.1.2/azet-2.1.2-linux-x64.tar.gz"
+      sha256 "84484c87865c718daa0c88dd38d73725ba47a21a817f3e0ac658e773bc50fa8e"
     end
   end
 
