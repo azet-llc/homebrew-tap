@@ -1,28 +1,28 @@
 # made by install/homebrew.mjs of the harness: change it there
 class Azet < Formula
-  desc "AI that gets work done on this computer, by AZET LLC"
-  homepage "https://azet.io/products/azet"
-  version "3.0.0"
+  desc "AI that does your computer work: spreadsheets, forms, files and code"
+  homepage "https://azet.io/products/harness"
+  version "3.1.0"
   license :cannot_represent # proprietary (AZET LLC); the work of others inside keeps its licences, see NOTICES.txt
 
   on_macos do
     on_arm do
-      url "https://github.com/azet-llc/azet/releases/download/v3.0.0/azet-3.0.0-darwin-arm64.tar.gz"
-      sha256 "a8d7399a7e0bbf4c13bfafde15f1fde2a0290b3e19d32b2c82cc0b286358d45a"
+      url "https://github.com/azet-llc/azet/releases/download/v3.1.0/azet-3.1.0-darwin-arm64.tar.gz"
+      sha256 "b4a3c842ba1e9c558ef2bdf08104baaec5c6924b494480888bdfbb2e827def8a"
     end
     on_intel do
-      url "https://github.com/azet-llc/azet/releases/download/v3.0.0/azet-3.0.0-darwin-x64.tar.gz"
-      sha256 "1e62a40e0cbfbeae3d9067aed96233198c53d7461b68fe7fc56f0518fe2f6f4c"
+      url "https://github.com/azet-llc/azet/releases/download/v3.1.0/azet-3.1.0-darwin-x64.tar.gz"
+      sha256 "ce2860a674916e3092e190394090e9baccbde3e96056e898ecd24a7b8ef7a48d"
     end
   end
   on_linux do
     on_arm do
-      url "https://github.com/azet-llc/azet/releases/download/v3.0.0/azet-3.0.0-linux-arm64.tar.gz"
-      sha256 "423eb29c95f242b41e99b2d9e4b64db5d07fcbbcd2da04a6c1011b0954cd8772"
+      url "https://github.com/azet-llc/azet/releases/download/v3.1.0/azet-3.1.0-linux-arm64.tar.gz"
+      sha256 "a829f6e558a59111a194b7a68fbde07a1664f4c388c2b87550c76a17be35b535"
     end
     on_intel do
-      url "https://github.com/azet-llc/azet/releases/download/v3.0.0/azet-3.0.0-linux-x64.tar.gz"
-      sha256 "89a7d117776f751a035a948830822fab030fe0f86f58670ecd9cd04f9abdd570"
+      url "https://github.com/azet-llc/azet/releases/download/v3.1.0/azet-3.1.0-linux-x64.tar.gz"
+      sha256 "d05612db518647d11b1b84675b20f20a82d77df09629ed5754788ebdec58f01c"
     end
   end
 
@@ -34,8 +34,8 @@ class Azet < Formula
 
   def caveats
     <<~EOS
-      Start it in the folder with your files:  azet
-      In a window, with its own browser and on your phone too:  https://azet.io/download
+      Open a terminal in the folder with your files and type:  azet
+      Want it as an app, on your phone too?  https://azet.io/download
     EOS
   end
 
