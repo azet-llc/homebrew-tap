@@ -2,27 +2,27 @@
 class Azet < Formula
   desc "AI that does your computer work: spreadsheets, forms, files and code"
   homepage "https://azet.io/products/harness"
-  version "3.8.5"
+  version "3.8.6"
   license :cannot_represent # proprietary (AZET LLC); the work of others inside keeps its licences, see NOTICES.txt
 
   on_macos do
     on_arm do
-      url "https://github.com/azet-llc/azet/releases/download/v3.8.5/azet-3.8.5-darwin-arm64.tar.gz"
-      sha256 "15b108189f21124ba3b78e68a40748a815dfae526508b48e279c17785bce6e49"
+      url "https://github.com/azet-llc/azet/releases/download/v3.8.6/azet-3.8.6-darwin-arm64.tar.gz"
+      sha256 "2e7e2aea0b801dd3f7161452d31996c743cf87dbecf6dffb257782efbb82c86e"
     end
     on_intel do
-      url "https://github.com/azet-llc/azet/releases/download/v3.8.5/azet-3.8.5-darwin-x64.tar.gz"
-      sha256 "aeed8e22b32f0cddfbb1f496749b0798962f468039977cf2b702c2c87295b678"
+      url "https://github.com/azet-llc/azet/releases/download/v3.8.6/azet-3.8.6-darwin-x64.tar.gz"
+      sha256 "ef399edc74fd6c3b0b7e4bd8c7be0f5b43f8bc9d7be5bb5654203195411934df"
     end
   end
   on_linux do
     on_arm do
-      url "https://github.com/azet-llc/azet/releases/download/v3.8.5/azet-3.8.5-linux-arm64.tar.gz"
-      sha256 "f26621695fa0c5c479a7f63f8d60578fae3e5a19ac6b6c961a24e10887149ca5"
+      url "https://github.com/azet-llc/azet/releases/download/v3.8.6/azet-3.8.6-linux-arm64.tar.gz"
+      sha256 "1fb7c1022899cdcc3c7ceec7e4b4d18c86290e073b3e0f56be484e437338a039"
     end
     on_intel do
-      url "https://github.com/azet-llc/azet/releases/download/v3.8.5/azet-3.8.5-linux-x64.tar.gz"
-      sha256 "d013375fd14eb79a564ae287371c675a623e05dc4952c9f8a7731783a73c37cc"
+      url "https://github.com/azet-llc/azet/releases/download/v3.8.6/azet-3.8.6-linux-x64.tar.gz"
+      sha256 "8df442767526bf5c0b135e01c564e762ceaffa2e351191288593110031975fca"
     end
   end
 
